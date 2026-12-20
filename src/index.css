@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-padding-top: 6rem;
+  }
+  body {
+    @apply bg-foam font-sans text-deep antialiased;
+  }
+  /* Visible keyboard focus everywhere */
+  :focus-visible {
+    outline: 3px solid #12a594;
+    outline-offset: 3px;
+    border-radius: 8px;
+  }
+}
+
+@media (pointer: fine) {
+  html.custom-cursor,
+  html.custom-cursor * {
+    cursor: none !important;
+  }
+}
+
+@layer components {
+  /* Blob shape behind each cipher illustration.
+     The two border-radius values are passed from the component,
+     so the blob morphs from --blob to --blob-hover on hover/focus. */
+  .blob {
+    border-radius: var(--blob);
+    transition: border-radius 600ms ease;
+  }
+  .cipher-card:hover .blob,
+  .cipher-card:focus-visible .blob {
+    border-radius: var(--blob-hover);
+  }
+
+  /* Rings in the hero corner: transform-box makes SVG groups rotate around their own centre */
+  .ring-group {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  /* Cards fade up when they scroll into view (see useInView hook) */
+  .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 500ms ease, transform 500ms ease;
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Respect people who turn animations off in their system settings */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
