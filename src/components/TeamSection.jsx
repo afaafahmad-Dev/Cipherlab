@@ -15,7 +15,7 @@ function MemberCard({ member }) {
   const [imgFailed, setImgFailed] = useState(false);
 
   return (
-    <li className="flex items-center gap-3.5 rounded-2xl bg-white px-6 py-5 shadow-md shadow-deep/5">
+    <li className="flex w-full max-w-sm items-center gap-3.5 rounded-2xl bg-white px-6 py-5 shadow-md shadow-deep/5 md:w-auto md:max-w-none">
       {member.avatar && !imgFailed ? (
         <img
           src={`${import.meta.env.BASE_URL}images/pfp/${encodeURIComponent(member.avatar)}`}
