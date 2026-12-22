@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import Logo from "./Logo.jsx";
 import { GITHUB_URL } from "../config.js";
 import useGoToSection from "../lib/useGoToSection.js";
@@ -31,6 +32,9 @@ export default function Footer() {
           <button type="button" className={linkClass} onClick={() => goToSection("team")}>
             Team
           </button>
+          <Link to="/about" className={linkClass}>
+            About
+          </Link>
         </nav>
       </div>
     </footer>

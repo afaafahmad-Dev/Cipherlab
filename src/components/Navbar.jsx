@@ -8,6 +8,7 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
   const inPlayground = pathname.startsWith("/cipher/");
+  const onAbout = pathname === "/about";
   const goToSection = useGoToSection();
 
   function handleLink(id) {
@@ -40,6 +41,13 @@ export default function Navbar() {
             <button type="button" className={linkClass} onClick={() => handleLink("team")}>
               Team
             </button>
+            <Link
+              to="/about"
+              aria-current={onAbout ? "page" : undefined}
+              className={`${linkClass} ${onAbout ? "bg-seafoam/60 text-deep" : ""}`}
+            >
+              About
+            </Link>
           </div>
 
           <div className="flex items-center gap-2">
@@ -84,6 +92,14 @@ export default function Navbar() {
             <button type="button" className={`${linkClass} min-h-[44px] text-left`} onClick={() => handleLink("team")}>
               Team
             </button>
+            <Link
+              to="/about"
+              onClick={() => setOpen(false)}
+              aria-current={onAbout ? "page" : undefined}
+              className={`${linkClass} inline-flex min-h-[44px] items-center ${onAbout ? "bg-seafoam/60 text-deep" : ""}`}
+            >
+              About
+            </Link>
             {inPlayground ? (
               <button
                 type="button"

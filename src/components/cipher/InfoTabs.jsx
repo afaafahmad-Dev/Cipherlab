@@ -6,6 +6,58 @@ const tabs = [
   { id: "weakness", label: "Weakness" },
 ];
 
+// Strip JS comments for display without altering string literals.
+function stripComments(code) {
+  let out = "";
+  let i = 0;
+  while (i < code.length) {
+    const ch = code[i];
+    const next = code[i + 1];
+
+    // Preserve string / template literals intact
+    if (ch === "'" || ch === '"' || ch === "`") {
+      const quote = ch;
+      out += ch;
+      i++;
+      while (i < code.length) {
+        const c = code[i];
+        out += c;
+        if (c === "\\" && i + 1 < code.length) {
+          out += code[i + 1];
+          i += 2;
+          continue;
+        }
+        i++;
+        if (c === quote) break;
+      }
+      continue;
+    }
+
+    // Single-line comment
+    if (ch === "/" && next === "/") {
+      i += 2;
+      while (i < code.length && code[i] !== "\n") i++;
+      continue;
+    }
+
+    // Multi-line comment
+    if (ch === "/" && next === "*") {
+      i += 2;
+      while (i < code.length && !(code[i] === "*" && code[i + 1] === "/")) i++;
+      i += 2;
+      continue;
+    }
+
+    out += ch;
+    i++;
+  }
+
+  return out
+    .replace(/[ \t]+$/gm, "")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+}
+
 // Three tabs. The text comes from the "explain" part of the cipher file,
 // and the Code tab shows the real source file of the cipher.
 export default function InfoTabs({ logic, source }) {
@@ -45,7 +97,7 @@ export default function InfoTabs({ logic, source }) {
         {active === "weakness" && list(logic.explain?.weakness ?? ["Not written yet."])}
         {active === "code" && (
           <pre className="max-h-96 overflow-auto rounded-xl bg-deep p-4 font-mono text-xs leading-relaxed text-white/90">
-            <code>{source}</code>
+            <code>{stripComments(source)}</code>
           </pre>
         )}
       </div>

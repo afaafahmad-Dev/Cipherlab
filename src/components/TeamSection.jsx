@@ -32,7 +32,14 @@ function MemberCard({ member }) {
         </span>
       )}
       <div className="min-w-0">
-        <p className="font-semibold leading-snug">{member.name}</p>
+        <div className="flex flex-wrap items-center gap-2">
+          <p className="font-semibold leading-snug">{member.name}</p>
+          {member.role && (
+            <span className="rounded-full bg-seafoam px-2.5 py-0.5 text-[11px] font-semibold text-seaDark">
+              {member.role}
+            </span>
+          )}
+        </div>
         <p className="mt-0.5 font-mono text-xs text-deep/60">{member.rollNumber}</p>
         <p className="mt-0.5 text-sm text-deep/65">{member.cipher}</p>
       </div>
