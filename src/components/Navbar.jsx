@@ -23,7 +23,7 @@ export default function Navbar() {
   return (
     <header className="sticky top-3 z-50 px-4 md:px-8">
       <nav
-        className="mx-auto max-w-[1240px] rounded-[2rem] bg-surface px-4 py-2.5 shadow-md shadow-shade/10 md:rounded-full md:px-6"
+        className="mx-auto max-w-[1240px] rounded-[2rem] bg-surface/80 px-4 py-2.5 shadow-md shadow-shade/10 backdrop-blur-md md:rounded-full md:px-6"
         aria-label="Main"
       >
         <div className="flex items-center justify-between gap-4">

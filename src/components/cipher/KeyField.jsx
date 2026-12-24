@@ -44,15 +44,26 @@ export default function KeyField({ field, value, onChange }) {
         )}
 
         {field.type === "text" && (
-          <input
-            id={id}
-            type="text"
-            value={value}
-            onChange={(e) => onChange(e.target.value)}
-            autoComplete="off"
-            spellCheck="false"
-            className={`${inputClass} font-mono tracking-wider`}
-          />
+          <div className="flex gap-2">
+            <input
+              id={id}
+              type="text"
+              value={value}
+              onChange={(e) => onChange(e.target.value)}
+              autoComplete="off"
+              spellCheck="false"
+              className={`${inputClass} min-w-0 flex-1 font-mono tracking-wider`}
+            />
+            {field.randomize && (
+              <button
+                type="button"
+                onClick={() => onChange(field.randomize(value))}
+                className="min-h-[44px] shrink-0 rounded-xl bg-foam px-3 text-sm font-semibold hover:bg-seafoam/60"
+              >
+                Random
+              </button>
+            )}
+          </div>
         )}
 
         {field.type === "select" && (

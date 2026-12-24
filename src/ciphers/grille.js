@@ -43,6 +43,36 @@ function sortRowMajor(cells) {
   return [...cells].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
 }
 
+function randomGrille(current) {
+  const rows = String(current ?? "").trim().split(/[\s/]+/).filter(Boolean);
+  const n = rows.length >= 4 && rows.length <= 10 && rows.length % 2 === 0 ? rows.length : 4;
+  const visited = new Set();
+  const holes = [];
+
+  for (let row = 0; row < n; row++) {
+    for (let col = 0; col < n; col++) {
+      const id = `${row},${col}`;
+      if (visited.has(id)) continue;
+
+      const orbit = [];
+      let cell = [row, col];
+      for (let rotation = 0; rotation < 4; rotation++) {
+        const [r, c] = cell;
+        visited.add(`${r},${c}`);
+        orbit.push(cell);
+        cell = [c, n - 1 - r];
+      }
+      holes.push(orbit[Math.floor(Math.random() * orbit.length)]);
+    }
+  }
+
+  const grid = Array.from({ length: n }, () => Array(n).fill("."));
+  holes.forEach(([row, col]) => {
+    grid[row][col] = "X";
+  });
+  return grid.map((row) => row.join("")).join("/");
+}
+
 // Where the holes are in each of the 4 positions of the grille.
 // Each list is in reading order (left to right, top to bottom).
 function holesByRotation(holes, n) {
@@ -112,7 +142,13 @@ const grille = {
   sample: "ATTACK AT DAWN NOW",
 
   keyFields: [
-    { name: "grille", label: "Grille (X = hole, . = solid, / = next row)", type: "text", default: "X.../...X/..X./.X.." },
+    {
+      name: "grille",
+      label: "Grille (X = hole, . = solid, / = next row)",
+      type: "text",
+      default: "X.../...X/..X./.X..",
+      randomize: randomGrille,
+    },
   ],
 
   validateKey(key, text, mode) {
