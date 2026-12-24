@@ -65,7 +65,7 @@ export default function QuickTest() {
 
   return (
     <section className="px-4 pt-24 md:px-8" aria-labelledby="quick-test-title">
-      <div className="mx-auto max-w-[880px] rounded-2xl bg-white p-5 shadow-lg shadow-deep/10 sm:p-8">
+      <div className="mx-auto max-w-[880px] rounded-2xl bg-surface p-5 shadow-lg shadow-shade/10 sm:p-8">
         <h2 id="quick-test-title" className="text-xl font-bold">
           Quick Test
         </h2>
@@ -77,7 +77,7 @@ export default function QuickTest() {
             <label htmlFor="qt-input" className="text-sm font-medium text-deep/80">
               Input
             </label>
-            <div className="relative mt-1.5 flex min-h-[56px] items-center rounded-xl border border-deep/15 bg-white px-3">
+            <div className="relative mt-1.5 flex min-h-[56px] items-center rounded-xl border border-deep/15 bg-surface px-3">
               {/* While not typing we show letter tiles, so the active letter can be coral */}
               {!editing && stepCount > 0 && (
                 <div className="pointer-events-none flex flex-wrap" aria-hidden="true">
@@ -151,7 +151,7 @@ export default function QuickTest() {
                 onClick={copyOutput}
                 disabled={!demo.output}
                 aria-label="Copy ciphertext"
-                className="inline-flex h-10 min-w-[44px] items-center justify-center rounded-lg px-2 text-xs font-semibold text-seaDark hover:bg-white/70 disabled:opacity-40"
+                className="inline-flex h-10 min-w-[44px] items-center justify-center rounded-lg px-2 text-xs font-semibold text-seaDark hover:bg-surface/70 disabled:opacity-40"
               >
                 {copied ? (
                   "Copied"

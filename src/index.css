@@ -2,6 +2,63 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ---------------------------------------------------------------------------
+   THEME COLOURS
+   Colours are stored as "R G B" numbers so Tailwind can add transparency (bg-sea/20).
+   :root is the light theme. html.dark is the dark theme.
+   .scope-light puts the light colours back inside one block (the hero card and
+   the code box stay dark navy in both themes).
+--------------------------------------------------------------------------- */
+:root,
+.scope-light {
+  --c-deep: 11 37 48; /* #0B2530 */
+  --c-sea: 18 165 148; /* #12A594 */
+  --c-sea-dark: 10 110 98; /* #0A6E62 */
+  --c-sea-hover: 10 110 98;
+  --c-seafoam: 191 239 227; /* #BFEFE3 */
+  --c-aqua: 59 167 224; /* #3BA7E0 */
+  --c-aqua-dark: 31 111 163; /* #1F6FA3 */
+  --c-foam: 242 248 248; /* #F2F8F8 */
+  --c-surface: 255 255 255;
+  --c-shade: 11 37 48;
+  --c-coral: 255 107 87; /* #FF6B57 */
+}
+
+html.dark {
+  --c-deep: 227 242 239; /* #E3F2EF  soft white for text */
+  --c-sea: 18 165 148; /* #12A594 */
+  --c-sea-dark: 94 219 200; /* #5EDBC8  bright mint for small accent text */
+  --c-sea-hover: 10 110 98;
+  --c-seafoam: 31 122 114; /* #1F7A72  deep teal for soft fills */
+  --c-aqua: 59 167 224;
+  --c-aqua-dark: 124 196 238; /* #7CC4EE */
+  --c-foam: 8 23 28; /* #08171C  page background */
+  --c-surface: 15 38 46; /* #0F262E  cards */
+  --c-shade: 0 0 0;
+  --c-coral: 255 107 87;
+}
+
+html {
+  background-color: rgb(var(--c-foam));
+  color-scheme: light;
+}
+html.dark {
+  color-scheme: dark; /* dark scrollbars, selects and form controls */
+}
+
+/* Smooth colour change when the theme button is pressed.
+   The class is added by src/lib/theme.js for a moment and then removed,
+   so normal hover effects are not slowed down. */
+@media (prefers-reduced-motion: no-preference) {
+  html.theme-transition,
+  html.theme-transition *:not(.no-theme-fade),
+  html.theme-transition *:not(.no-theme-fade)::before,
+  html.theme-transition *:not(.no-theme-fade)::after {
+    transition: background-color 380ms ease, color 380ms ease, border-color 380ms ease,
+      fill 380ms ease, stroke 380ms ease, box-shadow 380ms ease, outline-color 380ms ease !important;
+  }
+}
+
 @layer base {
   html {
     scroll-padding-top: 6rem;

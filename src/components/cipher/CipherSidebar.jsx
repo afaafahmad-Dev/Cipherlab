@@ -17,7 +17,7 @@ export default function CipherSidebar({ activeId }) {
                 to={`/cipher/${cipher.id}`}
                 aria-current={active ? "page" : undefined}
                 className={`flex min-h-[44px] items-center gap-3 rounded-full px-4 text-sm font-medium transition lg:rounded-xl ${
-                  active ? "bg-white text-deep shadow-md shadow-deep/10" : "text-deep/75 hover:bg-white/70"
+                  active ? "bg-surface text-deep shadow-md shadow-shade/10" : "text-deep/75 hover:bg-surface/70"
                 }`}
               >
                 <span

@@ -90,7 +90,7 @@ function SectionTitle({ id, title, subtitle }) {
 function FloatingLabel({ children, rotate, delay, className }) {
   return (
     <span
-      className={`absolute z-20 inline-flex animate-pop-in items-center gap-1.5 rounded-xl bg-white px-3 py-1.5 text-sm font-semibold text-deep shadow-lg shadow-deep/10 ${className}`}
+      className={`absolute z-20 inline-flex animate-pop-in items-center gap-1.5 rounded-xl bg-surface px-3 py-1.5 text-sm font-semibold text-deep shadow-lg shadow-shade/10 ${className}`}
       style={{ rotate: `${rotate}deg`, animationDelay: `${delay}ms` }}
     >
       <span className="text-sea" aria-hidden="true">✓</span>
@@ -107,9 +107,25 @@ function Arcs() {
       className="pointer-events-none absolute -right-24 -top-24 h-[360px] w-[360px] opacity-30"
       aria-hidden="true"
     >
-      {[70, 105, 140, 175].map((r) => (
-        <circle key={r} cx="200" cy="200" r={r} fill="none" stroke="#12A594" strokeWidth="2" />
-      ))}
+      {[70, 105, 140, 175].map((r, i) => {
+        const length = 2 * Math.PI * r;
+        return (
+          <g
+            key={r}
+            className={`ring-group ${i % 2 === 0 ? "animate-spin-slow" : "animate-spin-slow-reverse"}`}
+          >
+            <circle
+              cx="200"
+              cy="200"
+              r={r}
+              fill="none"
+              stroke="#12A594"
+              strokeWidth="2"
+              strokeDasharray={`${length * 0.8} ${length * 0.2}`}
+            />
+          </g>
+        );
+      })}
     </svg>
   );
 }
@@ -125,7 +141,7 @@ function Hero({ onMeetTeam }) {
         <Arcs />
 
         <div className="relative">
-          <p className="inline-flex items-center gap-2 rounded-full bg-white/80 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.15em] text-deep/80">
+          <p className="inline-flex items-center gap-2 rounded-full bg-surface/80 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.15em] text-deep/80">
             <span className="h-2 w-2 rounded-full bg-coral" aria-hidden="true" />
             About the project
           </p>
@@ -142,14 +158,14 @@ function Hero({ onMeetTeam }) {
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Link
               to={`/cipher/${ciphers[0].id}`}
-              className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-sea px-7 text-base font-semibold text-white transition hover:bg-seaDark active:translate-y-px"
+              className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-sea px-7 text-base font-semibold text-white transition hover:bg-seaHover active:translate-y-px"
             >
               Open Playground
             </Link>
             <button
               type="button"
               onClick={onMeetTeam}
-              className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-deep/25 bg-white px-7 text-base font-semibold transition hover:bg-foam active:translate-y-px"
+              className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-deep/25 bg-surface px-7 text-base font-semibold transition hover:bg-foam active:translate-y-px"
             >
               Meet the team
             </button>
@@ -166,7 +182,7 @@ function Hero({ onMeetTeam }) {
           </FloatingLabel>
 
           <div className="absolute left-[2%] top-[14%] h-[66%] w-[64%] animate-float">
-            <div className="blob absolute inset-0 bg-seafoam" style={{ "--blob": blobShapes[3].rest, "--blob-hover": blobShapes[3].hover }} />
+            <div className="blob absolute inset-0 bg-[#BFEFE3]" style={{ "--blob": blobShapes[3].rest, "--blob-hover": blobShapes[3].hover }} />
             <ImageSlot src="scytale_cypher.png" alt="A rod with a strip of paper wrapped around it" label="scytale" className="absolute -inset-3 h-[calc(100%+1.5rem)] w-[calc(100%+1.5rem)]" />
           </div>
           <div className="absolute right-[2%] top-[8%] h-[40%] w-[38%] animate-float" style={{ animationDelay: "1.2s" }}>
@@ -198,7 +214,7 @@ function Why() {
         <SectionTitle id="why-title" title="Why we built it" />
 
         <div className="mt-8 grid gap-5 lg:grid-cols-3">
-          <div className="rounded-2xl bg-white p-6 shadow-md shadow-deep/5 sm:p-8 lg:col-span-2 lg:flex lg:items-center lg:gap-8">
+          <div className="rounded-2xl bg-surface p-6 shadow-md shadow-shade/5 sm:p-8 lg:col-span-2 lg:flex lg:items-center lg:gap-8">
             <div className="space-y-4 text-[15px] leading-relaxed text-deep/85 sm:text-base">
               <p>
                 Classical ciphers are easy to describe and hard to picture. A textbook says "write the message in a
@@ -225,11 +241,11 @@ function Why() {
 
           {/* Two tilted note cards */}
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-1">
-            <div className="rounded-2xl border border-sea/25 bg-seafoam/70 p-6 shadow-md shadow-deep/10" style={{ rotate: "-2deg" }}>
+            <div className="rounded-2xl border border-sea/25 bg-seafoam/70 p-6 shadow-md shadow-shade/10" style={{ rotate: "-2deg" }}>
               <p className="font-display text-5xl text-seaDark">5</p>
               <p className="mt-1 font-semibold">classical ciphers</p>
             </div>
-            <div className="rounded-2xl border border-sea/25 bg-seafoam/70 p-6 shadow-md shadow-deep/10" style={{ rotate: "2deg" }}>
+            <div className="rounded-2xl border border-sea/25 bg-seafoam/70 p-6 shadow-md shadow-shade/10" style={{ rotate: "2deg" }}>
               <p className="text-xl font-bold leading-snug">Runs in your browser</p>
               <p className="mt-1 text-sm text-deep/75">No server, no account</p>
             </div>
@@ -355,7 +371,7 @@ function BuiltWith() {
         </h2>
         <ul className="mt-4 flex flex-wrap gap-2.5">
           {tools.map((tool) => (
-            <li key={tool} className="rounded-full border border-deep/15 bg-white px-4 py-1.5 text-sm font-medium">
+            <li key={tool} className="rounded-full border border-deep/15 bg-surface px-4 py-1.5 text-sm font-medium">
               {tool}
             </li>
           ))}
@@ -381,7 +397,7 @@ function initials(name) {
 function Member({ member }) {
   const [failed, setFailed] = useState(false);
   return (
-    <li className="flex flex-col items-center rounded-2xl bg-white p-5 text-center shadow-md shadow-deep/5">
+    <li className="flex flex-col items-center rounded-2xl bg-surface p-5 text-center shadow-md shadow-shade/5">
       {member.avatar && !failed ? (
         <img
           src={`${import.meta.env.BASE_URL}images/pfp/${encodeURIComponent(member.avatar)}`}
@@ -439,14 +455,14 @@ function GoodToKnow() {
 function CallToAction() {
   return (
     <section className="px-4 pt-20 md:px-8" aria-labelledby="cta-title">
-      <div className="mx-auto max-w-[640px] rounded-2xl bg-white p-8 text-center shadow-lg shadow-deep/10">
+      <div className="mx-auto max-w-[640px] rounded-2xl bg-surface p-8 text-center shadow-lg shadow-shade/10">
         <h2 id="cta-title" className="text-2xl font-bold">
           Ready to try one?
         </h2>
         <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
           <Link
             to={`/cipher/${ciphers[0].id}`}
-            className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-sea px-7 font-semibold text-white transition hover:bg-seaDark active:translate-y-px"
+            className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-sea px-7 font-semibold text-white transition hover:bg-seaHover active:translate-y-px"
           >
             Open Playground →
           </Link>

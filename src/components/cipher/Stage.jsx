@@ -11,7 +11,7 @@ export default function Stage({ logic, result, player }) {
     logic.scene === "grid" && current ? (current.phase === "write" ? "Writing the grid" : "Reading the grid") : null;
 
   return (
-    <section className="rounded-2xl bg-white p-5 shadow-lg shadow-deep/10" aria-labelledby="stage-title">
+    <section className="rounded-2xl bg-surface p-5 shadow-lg shadow-shade/10" aria-labelledby="stage-title">
       <div className="flex items-center justify-between gap-3">
         <h2 id="stage-title" className="text-lg font-bold">
           Animation

@@ -10,7 +10,7 @@ import { getCipherLogic, isReady } from "../ciphers/index.js";
 function Rings() {
   const rings = Array.from({ length: 9 }, (_, i) => 60 + i * 26);
   return (
-    <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
+    <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
       <svg
         viewBox="0 0 560 560"
         className="absolute -bottom-32 -left-32 h-[360px] w-[360px] opacity-15 sm:-bottom-28 sm:-left-28"
@@ -49,9 +49,9 @@ export default function CipherPage() {
     <>
       <Rings />
       <Navbar />
-      <main className="mx-auto max-w-[1240px] px-4 pb-20 pt-8 md:px-8">
+      <main className="relative z-10 mx-auto max-w-[1240px] px-4 pb-20 pt-8 md:px-8">
         {!cipher ? (
-          <div className="mx-auto max-w-[720px] rounded-2xl bg-white p-8 text-center shadow-lg shadow-deep/10">
+          <div className="mx-auto max-w-[720px] rounded-2xl bg-surface p-8 text-center shadow-lg shadow-shade/10">
             <h1 className="text-2xl font-bold">Cipher not found</h1>
             <Link
               to="/"
@@ -77,7 +77,7 @@ export default function CipherPage() {
                 // key={id} gives every cipher a fresh state when you switch
                 <Workspace key={cipher.id} logic={logic} source={source} />
               ) : (
-                <div className="flex min-h-[320px] flex-col items-center justify-center rounded-2xl border-2 border-dashed border-deep/20 bg-white/60 p-8 text-center">
+                <div className="flex min-h-[320px] flex-col items-center justify-center rounded-2xl border-2 border-dashed border-deep/20 bg-surface/60 p-8 text-center">
                   <p className="text-xl font-bold">Coming soon</p>
                   <p className="mt-2 max-w-md text-deep/65">
                     The {cipher.name} cipher is not added yet. Its animation will appear here as soon as the code is ready.

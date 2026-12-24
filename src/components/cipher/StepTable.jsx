@@ -14,7 +14,7 @@ export default function StepTable({ steps, done }) {
   }, [done]);
 
   return (
-    <section className="rounded-2xl bg-white p-5 shadow-lg shadow-deep/10" aria-labelledby="trace-title">
+    <section className="rounded-2xl bg-surface p-5 shadow-lg shadow-shade/10" aria-labelledby="trace-title">
       <h2 id="trace-title" className="text-lg font-bold">
         Step trace
       </h2>

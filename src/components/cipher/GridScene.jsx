@@ -63,8 +63,8 @@ export default function GridScene({ steps, done, grid }) {
                   : cell.read
                   ? "border-sea/40 bg-seafoam/70 text-deep"
                   : cell.letter
-                  ? "border-deep/15 bg-white text-deep"
-                  : "border-dashed border-deep/20 bg-white/50 text-transparent";
+                  ? "border-deep/15 bg-surface text-deep"
+                  : "border-dashed border-deep/20 bg-surface/50 text-transparent";
                 return (
                   <span
                     key={c}

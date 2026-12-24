@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import Logo from "./Logo.jsx";
+import ThemeToggle from "./ThemeToggle.jsx";
 import ciphers from "../data/ciphers.js";
 import useGoToSection from "../lib/useGoToSection.js";
 
@@ -22,7 +23,7 @@ export default function Navbar() {
   return (
     <header className="sticky top-3 z-50 px-4 md:px-8">
       <nav
-        className="mx-auto max-w-[1240px] rounded-[2rem] bg-[#ffffff82] px-4 py-2.5 shadow-md shadow-deep/10 backdrop-blur-[8px] md:rounded-full md:px-6"
+        className="mx-auto max-w-[1240px] rounded-[2rem] bg-surface px-4 py-2.5 shadow-md shadow-shade/10 md:rounded-full md:px-6"
         aria-label="Main"
       >
         <div className="flex items-center justify-between gap-4">
@@ -51,6 +52,7 @@ export default function Navbar() {
           </div>
 
           <div className="flex items-center gap-2">
+            <ThemeToggle />
             {inPlayground ? (
               <button
                 type="button"
@@ -62,7 +64,7 @@ export default function Navbar() {
             ) : (
               <Link
                 to={`/cipher/${ciphers[0].id}`}
-                className="hidden min-h-[44px] items-center rounded-full bg-sea px-5 text-sm font-semibold text-white transition hover:bg-seaDark active:translate-y-px sm:inline-flex"
+                className="hidden min-h-[44px] items-center rounded-full bg-sea px-5 text-sm font-semibold text-white transition hover:bg-seaHover active:translate-y-px sm:inline-flex"
               >
                 Open Playground
               </Link>

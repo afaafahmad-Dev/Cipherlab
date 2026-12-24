@@ -42,7 +42,7 @@ export default function Hero() {
 
   return (
     <section className="px-4 pt-6 md:px-8" aria-labelledby="hero-title">
-      <div className="relative mx-auto max-w-[1240px] overflow-hidden rounded-[32px] bg-deep px-5 pb-12 pt-12 text-center sm:px-10 sm:pt-14">
+      <div className="relative mx-auto max-w-[1240px] scope-light overflow-hidden rounded-[32px] bg-deep dark:ring-1 dark:ring-white/10 px-5 pb-12 pt-12 text-center sm:px-10 sm:pt-14">
         <Rings />
 
         {/* The giant word */}
@@ -84,14 +84,14 @@ export default function Hero() {
         <div className="relative mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
           <Link
             to={`/cipher/${ciphers[0].id}`}
-            className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-seafoam px-7 text-base font-semibold text-deep transition hover:bg-white active:translate-y-px"
+            className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-seafoam px-7 text-base font-semibold text-deep transition hover:bg-surface active:translate-y-px"
           >
             Launch Visualizer
           </Link>
           <button
             type="button"
             onClick={() => goToSection("ciphers")}
-            className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-white/70 px-7 text-base font-semibold text-white transition hover:bg-white/10 active:translate-y-px"
+            className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-white/70 px-7 text-base font-semibold text-white transition hover:bg-surface/10 active:translate-y-px"
           >
             Explore Ciphers
           </button>

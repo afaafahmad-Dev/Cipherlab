@@ -44,7 +44,7 @@ function HeroPlaceholder() {
 function CardPlaceholder({ label }) {
   return (
     <div className="flex h-full w-full items-center justify-center">
-      <div className="flex h-3/5 w-3/5 items-center justify-center rounded-3xl border-2 border-dashed border-sea/50 bg-white/60">
+      <div className="flex h-3/5 w-3/5 items-center justify-center rounded-3xl border-2 border-dashed border-sea/50 bg-surface/60">
         <span className="font-mono text-xs font-medium text-seaDark">{label}</span>
       </div>
     </div>

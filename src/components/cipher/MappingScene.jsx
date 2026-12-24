@@ -7,7 +7,7 @@ function Tile({ children, active, big }) {
     <span
       className={`inline-flex items-center justify-center rounded-lg font-mono font-medium transition-colors duration-300 ${
         big ? "min-h-[56px] min-w-[56px] px-3 text-3xl" : "h-9 min-w-[2rem] px-1 text-lg"
-      } ${active ? "bg-coral text-white" : "bg-white text-deep"}`}
+      } ${active ? "bg-coral text-white" : "bg-surface text-deep"}`}
     >
       {children}
     </span>
@@ -33,7 +33,7 @@ export default function MappingScene({ steps, done, reference }) {
                 <span
                   key={i}
                   className={`flex h-6 items-center justify-center rounded text-[10px] font-medium sm:text-xs ${
-                    i === currentIndex ? "bg-coral text-white" : "bg-white text-deep/80"
+                    i === currentIndex ? "bg-coral text-white" : "bg-surface text-deep/80"
                   }`}
                 >
                   {ch}

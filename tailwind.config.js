@@ -1,18 +1,24 @@
 /** @type {import('tailwindcss').Config} */
 // All colours and fonts are defined ONCE here and reused everywhere.
 export default {
+  darkMode: "class",
   content: ["./index.html", "./src/**/*.{js,jsx}"],
   theme: {
     extend: {
+      // Every colour reads a CSS variable (see src/index.css), so the whole site
+      // switches between the light and the dark theme without changing any component.
       colors: {
-        deep: "#0B2530", // hero background, main text
-        sea: "#12A594", // primary accent
-        seaDark: "#0A6E62", // darker sea green, for small text (better contrast)
-        seafoam: "#BFEFE3", // soft fills, sticker labels
-        aqua: "#3BA7E0", // secondary accent
-        aquaDark: "#1F6FA3", // darker aqua, for small text
-        foam: "#F2F8F8", // page background
-        coral: "#FF6B57", // ONLY for the active letter highlight
+        deep: "rgb(var(--c-deep) / <alpha-value>)", // main text colour (dark navy in light, soft white in dark)
+        sea: "rgb(var(--c-sea) / <alpha-value>)", // primary accent, buttons
+        seaDark: "rgb(var(--c-sea-dark) / <alpha-value>)", // accent used for small text
+        seaHover: "rgb(var(--c-sea-hover) / <alpha-value>)", // button hover
+        seafoam: "rgb(var(--c-seafoam) / <alpha-value>)", // soft fills
+        aqua: "rgb(var(--c-aqua) / <alpha-value>)", // secondary accent
+        aquaDark: "rgb(var(--c-aqua-dark) / <alpha-value>)", // secondary accent for small text
+        foam: "rgb(var(--c-foam) / <alpha-value>)", // page background
+        surface: "rgb(var(--c-surface) / <alpha-value>)", // cards
+        shade: "rgb(var(--c-shade) / <alpha-value>)", // shadows
+        coral: "rgb(var(--c-coral) / <alpha-value>)", // ONLY for the active letter highlight
       },
       fontFamily: {
         display: ['"Archivo Black"', "Inter", "sans-serif"],

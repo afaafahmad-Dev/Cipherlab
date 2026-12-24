@@ -7,7 +7,7 @@ function IconButton({ label, onClick, disabled, children, big }) {
       onClick={onClick}
       disabled={disabled}
       className={`inline-flex items-center justify-center rounded-full transition active:translate-y-px disabled:opacity-35 ${
-        big ? "h-12 w-12 bg-sea text-white hover:bg-seaDark" : "h-11 w-11 bg-foam hover:bg-seafoam/60"
+        big ? "h-12 w-12 bg-sea text-white hover:bg-seaHover" : "h-11 w-11 bg-foam hover:bg-seafoam/60"
       }`}
     >
       <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor" aria-hidden="true">
@@ -46,7 +46,7 @@ export default function PlayerBar({ player, total }) {
               aria-pressed={player.speed === s}
               onClick={() => player.setSpeed(s)}
               className={`min-h-[36px] rounded-full px-3 font-mono text-xs font-semibold ${
-                player.speed === s ? "bg-deep text-white" : "text-deep/70 hover:bg-white"
+                player.speed === s ? "bg-deep text-foam" : "text-deep/70 hover:bg-surface"
               }`}
             >
               {s}×

@@ -25,7 +25,7 @@ export default function InputCard({
       aria-pressed={mode === value}
       onClick={() => onMode(value)}
       className={`min-h-[40px] flex-1 rounded-full px-4 text-sm font-semibold transition ${
-        mode === value ? "bg-sea text-white" : "text-deep/70 hover:bg-white"
+        mode === value ? "bg-sea text-white" : "text-deep/70 hover:bg-surface"
       }`}
     >
       {label}
@@ -35,7 +35,7 @@ export default function InputCard({
   return (
     <form
       noValidate
-      className="rounded-2xl bg-white p-5 shadow-lg shadow-deep/10"
+      className="rounded-2xl bg-surface p-5 shadow-lg shadow-shade/10"
       onSubmit={(e) => {
         e.preventDefault();
         onRun();
@@ -57,7 +57,7 @@ export default function InputCard({
           onChange={(e) => onText(e.target.value.slice(0, MAX_LENGTH))}
           autoComplete="off"
           spellCheck="false"
-          className={`mt-1.5 min-h-[44px] w-full rounded-xl border bg-white px-3 font-mono text-base tracking-wider outline-none ${
+          className={`mt-1.5 min-h-[44px] w-full rounded-xl border bg-surface px-3 font-mono text-base tracking-wider outline-none ${
             hasInvalidPlainText ? "border-coral focus:border-coral" : "border-deep/15 focus:border-sea"
           }`}
         />
@@ -83,7 +83,7 @@ export default function InputCard({
 
       <button
         type="submit"
-        className="mt-5 min-h-[48px] w-full rounded-full bg-sea px-6 text-base font-semibold text-white transition hover:bg-seaDark active:translate-y-px"
+        className="mt-5 min-h-[48px] w-full rounded-full bg-sea px-6 text-base font-semibold text-white transition hover:bg-seaHover active:translate-y-px"
       >
         Run
       </button>
@@ -106,14 +106,14 @@ export default function InputCard({
                 type="button"
                 onClick={copyOutput}
                 aria-label="Copy output"
-                className="inline-flex h-10 min-w-[44px] items-center justify-center rounded-lg px-2 text-xs font-semibold text-seaDark hover:bg-white/70"
+                className="inline-flex h-10 min-w-[44px] items-center justify-center rounded-lg px-2 text-xs font-semibold text-seaDark hover:bg-surface/70"
               >
                 {copied ? "Copied" : "Copy"}
               </button>
               <button
                 type="button"
                 onClick={onSwap}
-                className="inline-flex h-10 items-center justify-center rounded-lg px-2 text-xs font-semibold text-seaDark hover:bg-white/70"
+                className="inline-flex h-10 items-center justify-center rounded-lg px-2 text-xs font-semibold text-seaDark hover:bg-surface/70"
               >
                 Use as input
               </button>

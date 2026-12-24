@@ -15,7 +15,7 @@ function MemberCard({ member }) {
   const [imgFailed, setImgFailed] = useState(false);
 
   return (
-    <li className="flex w-full max-w-sm items-center gap-3.5 rounded-2xl bg-white px-6 py-5 shadow-md shadow-deep/5 md:w-auto md:max-w-none">
+    <li className="flex items-center gap-3.5 rounded-2xl bg-surface px-6 py-5 shadow-md shadow-shade/5">
       {member.avatar && !imgFailed ? (
         <img
           src={`${import.meta.env.BASE_URL}images/pfp/${encodeURIComponent(member.avatar)}`}
@@ -32,14 +32,7 @@ function MemberCard({ member }) {
         </span>
       )}
       <div className="min-w-0">
-        <div className="flex flex-wrap items-center gap-2">
-          <p className="font-semibold leading-snug">{member.name}</p>
-          {member.role && (
-            <span className="rounded-full bg-seafoam px-2.5 py-0.5 text-[11px] font-semibold text-seaDark">
-              {member.role}
-            </span>
-          )}
-        </div>
+        <p className="font-semibold leading-snug">{member.name}</p>
         <p className="mt-0.5 font-mono text-xs text-deep/60">{member.rollNumber}</p>
         <p className="mt-0.5 text-sm text-deep/65">{member.cipher}</p>
       </div>
